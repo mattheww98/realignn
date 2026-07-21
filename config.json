@@ -1,0 +1,42 @@
+{
+  "structure": {
+    "disorder_policy": "reject"
+  },
+  "graph": {
+    "strategy": "fixed",
+    "cutoff": 8.0,
+    "max_neighbors": 12,
+    "include_backtracking": true
+  },
+  "features": {
+    "atom_features": "embedding",
+    "radial_bins": 80,
+    "radial_max": 8.0,
+    "angular_bins": 40,
+    "angle_input": "cosine"
+  },
+  "model": {
+    "hidden_features": 256,
+    "embedding_features": 64,
+    "alignn_layers": 4,
+    "gcn_layers": 4,
+    "output_features": 1,
+    "task": "regression",
+    "pooling": "mean"
+  },
+  "scaling": {
+    "scale_targets": true
+  },
+  "training": {
+    "epochs": 300,
+    "log_every_n_epochs": 5,
+    "early_stopping_patience": null,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "loss": "mse"
+  },
+  "runtime": {
+    "device": "auto",
+    "output_dir": "runs"
+  }
+}

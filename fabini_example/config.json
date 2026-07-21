@@ -1,0 +1,59 @@
+{
+  "structure": {
+    "disorder_policy": "reject",
+    "maximum_sites": 200
+  },
+  "graph": {
+    "strategy": "fixed",
+    "cutoff": 8.0,
+    "max_neighbors": 12,
+    "cutoff_step": 3.0,
+    "maximum_cutoff": 64.0,
+    "include_backtracking": true
+  },
+  "features": {
+    "atom_features": "embedding",
+    "radial_bins": 40,
+    "radial_max": 8.0,
+    "angular_bins": 20,
+    "angle_input": "cosine"
+  },
+  "model": {
+    "hidden_features": 32,
+    "embedding_features": 16,
+    "alignn_layers": 1,
+    "gcn_layers": 1,
+    "output_features": 1,
+    "task": "regression",
+    "pooling": "mean",
+    "normalization": "batch"
+  },
+  "scaling": {
+    "scale_targets": true,
+    "scale_atom_features": true,
+    "scale_extra_features": true
+  },
+  "training": {
+    "epochs": 100,
+    "log_every_n_epochs": 5,
+    "early_stopping_patience": 15,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "optimizer": "adamw",
+    "loss": "mse",
+    "gradient_accumulation": 1,
+    "mixed_precision": false,
+    "seed": 123,
+    "train_ratio": 0.8,
+    "validation_ratio": 0.1,
+    "test_ratio": 0.1
+  },
+  "runtime": {
+    "device": "auto",
+    "num_workers": 0,
+    "pin_memory": false,
+    "output_dir": "fabini_example/run",
+    "cache_dir": "fabini_example/graph_cache"
+  }
+}

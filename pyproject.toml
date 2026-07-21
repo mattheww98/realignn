@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "realignn"
+version = "0.1.0"
+description = "A PyTorch Geometric refactor of ALIGNN for pymatgen structures"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+license = "NIST-PD"
+dependencies = [
+  "numpy>=2.0",
+  "pydantic>=2",
+  "pymatgen>=2024.1",
+  "scipy>=1.12",
+  "torch>=2.12,<2.13",
+  "torch-geometric>=2.8,<2.9",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.10", "pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+realignn-train = "realignn.cli.train:main"
+realignn-predict = "realignn.cli.predict:main"
+realignn-preprocess = "realignn.cli.preprocess:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["realignn"]
+ignore_missing_imports = true
+warn_return_any = false
+disallow_subclassing_any = false
+disable_error_code = ["attr-defined"]
