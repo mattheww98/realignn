@@ -83,6 +83,3 @@ feature/target scaling, caching, checkpoints, and training. Force and stress
 labels are represented by the dataset, but conservative differentiable
 force/stress heads and conversion of historical DGL checkpoints are not yet 
 included.
-
-This is a refactor of the ALIGNN architecture introduced by Choudhary and DeCost.
-The original project and paper should be cited in scientific work.
