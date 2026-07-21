@@ -1,12 +1,10 @@
 # reALIGNN
 
-This repository is the implementation described by [`plan.md`](plan.md). It keeps
-ALIGNN's alternating atom/bond/angle message passing while replacing DGL and
-`jarvis-tools` with PyTorch Geometric, native PyTorch indexed reductions, and a
-pymatgen input boundary.
-
-The project lives in `/home/matthew/src/realignn`; the importable package uses
-the standard `src/realignn` layout beneath that project root.
+This repository is a refactoring of the ALIGNN model from [Choudhary and DeCost](https://github.com/usnistgov/alignn).
+Please cite [their paper](https://www.nature.com/articles/s41524-021-00650-1) if you use this library.
+It keeps ALIGNN's alternating atom/bond/angle message passing while replacing DGL 
+and `jarvis-tools` with PyTorch Geometric, native PyTorch indexed reductions, and 
+a pymatgen structure input.
 
 ## Input records
 
@@ -28,22 +26,32 @@ duplicate sites, and invalid cells are rejected rather than silently modified.
 ## Installation
 
 The pinned compatibility target in `pyproject.toml` is Python 3.12+, PyTorch 2.12,
-and PyG 2.8. No `torch_scatter`, `torch_sparse`, `pyg_lib`, DGL, or JARVIS package
-is required.
+and PyG 2.8.
 
+Installation example for Cuda 13:
 ```console
-python -m venv .venv
-. .venv/bin/activate
+conda create --name realignn python=3.12 -y
+conda activate realignn
+
+# Install the tested CUDA 13 PyTorch build.
+python -m pip install torch==2.12.0 \
+  --index-url https://download.pytorch.org/whl/cu130
+
+# Clone and install reALIGNN with development dependencies.
+mkdir -p ~/src
+git clone https://github.com/mattheww98/realignn.git ~/src/realignn
+cd ~/src/realignn
 python -m pip install -e '.[dev]'
+
+# Verify the installation.
+python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"
+realignn-train --help
 pytest
 ```
 
-Install the PyTorch wheel appropriate for the desired CUDA 13 runtime using the
-official PyTorch index before installing this package.
-
 ## Train and predict
 
-`config.json` is a resolved minimal configuration. Scaling statistics are fitted
+`config.json` is an example config file. Scaling statistics are fitted
 only while iterating the training split and are saved as model buffers in the
 checkpoint.
 
@@ -73,8 +81,8 @@ The implemented milestone covers deterministic periodic radius/fixed-neighbor
 graphs, explicit triplets, scalar and multi-output regression, classification,
 feature/target scaling, caching, checkpoints, and training. Force and stress
 labels are represented by the dataset, but conservative differentiable
-force/stress heads and conversion of historical DGL checkpoints remain later
-milestones as specified in the plan.
+force/stress heads and conversion of historical DGL checkpoints are not yet 
+included.
 
 This is a refactor of the ALIGNN architecture introduced by Choudhary and DeCost.
 The original project and paper should be cited in scientific work.
