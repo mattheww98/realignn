@@ -75,16 +75,15 @@ Model internals expose `forward_tensors`, while the public forward method accept
 PyG `Data` or `Batch`. Predictions from `predict_physical` are inverse transformed
 to physical target units.
 
-The executed Fabini evaluation notebook at
-`fabini_example/evaluate_fabini.ipynb` includes split metrics, loss and parity
-plots, checkpoint reconstruction, and CIF inference. Install its optional
-kernel and plotting dependencies with `python -m pip install -e '.[notebook]'`.
-
 ### Training example
 See [fabini_example](./fabini_example) for an example of training on a scalar 
 regression target: training the model to predict Spectroscopic
-Limited Maximum Efficiency (SLME) values from [Fabini et al.](https://pubs.acs.org/doi/full/10.1021/acs.chemmater.8b04542)
-## Current release boundary
+Limited Maximum Efficiency (SLME) values from [Fabini et al.](https://pubs.acs.org/doi/full/10.1021/acs.chemmater.8b04542)  
+See the [example notebook](./fabini_example/evaluate_fabini.ipynb) for model evaluation including split metrics, loss and parity
+plots, checkpoint reconstruction, and CIF inference. Install its optional
+kernel and plotting dependencies with `python -m pip install -e '.[notebook]'`.
+
+## Current release
 
 The implemented milestone covers deterministic periodic radius/fixed-neighbor
 graphs, explicit triplets, scalar and multi-output regression, classification,
