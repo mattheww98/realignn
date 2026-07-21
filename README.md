@@ -75,6 +75,9 @@ Model internals expose `forward_tensors`, while the public forward method accept
 PyG `Data` or `Batch`. Predictions from `predict_physical` are inverse transformed
 to physical target units.
 
+### Training example
+See /fabini/example for an example: training the model to predict Spectroscopic
+Limited Maximum Efficiency (SLME) values from [Fabini et al.](https://pubs.acs.org/doi/full/10.1021/acs.chemmater.8b04542)
 ## Current release boundary
 
 The implemented milestone covers deterministic periodic radius/fixed-neighbor
