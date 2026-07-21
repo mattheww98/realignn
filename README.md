@@ -76,7 +76,8 @@ PyG `Data` or `Batch`. Predictions from `predict_physical` are inverse transform
 to physical target units.
 
 ### Training example
-See /fabini/example for an example: training the model to predict Spectroscopic
+See [fabini_example](./fabini_example) for an example of training on a scalar 
+regression target: training the model to predict Spectroscopic
 Limited Maximum Efficiency (SLME) values from [Fabini et al.](https://pubs.acs.org/doi/full/10.1021/acs.chemmater.8b04542)
 ## Current release boundary
 
